@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tempora | Temperature Converter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <div class="background-glow glow-three"></div>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">✦</span>
+            tempora<span class="logo-dot">.</span>
+        </a>
+
+        <nav>
+            <a href="#converter" class="nav-link active">Converter</a>
+            <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            <span>Ready to convert</span>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero" id="converter">
+
+            <div class="hero-label">
+                <span class="label-line"></span>
+                SIMPLE. FAST. ACCURATE.
+                <span class="label-line"></span>
+            </div>
+
+            <h1>
+                Temperature
+                <span>Made Simple.</span>
+            </h1>
+
+            <p class="hero-description">
+                Convert temperatures effortlessly between Celsius,
+                Fahrenheit and Kelvin with just one click.
+            </p>
+
+            <div class="converter-card">
+
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">TEMPERATURE CONVERTER</span>
+                        <h2>Enter a temperature</h2>
+                    </div>
+
+                    <div class="thermometer-icon">🌡️</div>
+                </div>
+
+                <form id="converterForm">
+
+                    <div class="input-group">
+
+                        <label for="temperature">YOUR TEMPERATURE</label>
+
+                        <div class="input-row">
+
+                            <input
+                                type="number"
+                                id="temperature"
+                                placeholder="e.g. 25"
+                                step="any"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <select id="unit" aria-label="Select temperature unit">
+                                <option value="C">Celsius (°C)</option>
+                                <option value="F">Fahrenheit (°F)</option>
+                                <option value="K">Kelvin (K)</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="convert-button">
+                        <span>Convert Temperature</span>
+                        <span class="button-arrow">↗</span>
+                    </button>
+
+                    <p class="error-message" id="errorMessage" role="alert"></p>
+
+                </form>
+
+                <div class="results-section">
+
+                    <div class="results-heading">
+                        <span class="eyebrow">CONVERSION RESULTS</span>
+                        <span class="results-line"></span>
+                    </div>
+
+                    <div class="results-grid">
+
+                        <div class="result-card celsius-card">
+                            <div class="result-top">
+                                <span class="result-symbol">°C</span>
+                                <span class="result-name">CELSIUS</span>
+                            </div>
+
+                            <div class="result-value" id="celsiusResult">--</div>
+                            <div class="result-description">Celsius scale</div>
+                        </div>
+
+                        <div class="result-card fahrenheit-card">
+                            <div class="result-top">
+                                <span class="result-symbol">°F</span>
+                                <span class="result-name">FAHRENHEIT</span>
+                            </div>
+
+                            <div class="result-value" id="fahrenheitResult">--</div>
+                            <div class="result-description">Fahrenheit scale</div>
+                        </div>
+
+                        <div class="result-card kelvin-card">
+                            <div class="result-top">
+                                <span class="result-symbol">K</span>
+                                <span class="result-name">KELVIN</span>
+                            </div>
+
+                            <div class="result-value" id="kelvinResult">--</div>
+                            <div class="result-description">Kelvin scale</div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+                    <span class="footer-check">✓</span>
+                    Accurate calculations
+                    <span class="footer-divider">•</span>
+                    Instant results
+                </div>
+
+            </div>
+
+            <div class="hero-bottom-note">
+                <span class="note-icon">✧</span>
+                One temperature. Three different scales.
+            </div>
+
+        </section>
+
+        <section class="about-section" id="about">
+
+            <div class="about-heading">
+                <span class="eyebrow">DID YOU KNOW?</span>
+                <h2>Three scales. <span>One universe.</span></h2>
+                <p>
+                    Explore the three most commonly used temperature scales.
+                </p>
+            </div>
+
+            <div class="info-grid">
+
+                <article class="info-card">
+                    <div class="info-icon celsius-icon">°C</div>
+                    <h3>Celsius</h3>
+                    <p>
+                        Commonly used around the world. Water freezes at
+                        0°C and boils at 100°C.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icon fahrenheit-icon">°F</div>
+                    <h3>Fahrenheit</h3>
+                    <p>
+                        Mainly used in the United States. Water freezes at
+                        32°F and boils at 212°F.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icon kelvin-icon">K</div>
+                    <h3>Kelvin</h3>
+                    <p>
+                        Used in science. Zero Kelvin represents absolute
+                        zero, the lowest possible temperature.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="#" class="footer-logo">tempora<span>.</span></a>
+
+        <p>Making temperature conversion simple.</p>
+
+        <div class="footer-bottom">
+            © 2026 Tempora. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
