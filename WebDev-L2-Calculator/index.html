@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA | Premium Calculator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+            <a href="#" class="logo">
+                <span class="logo-icon">✦</span>
+                NOVA<span class="logo-light">.</span>
+            </a>
+
+            <span class="header-label">SMART CALCULATOR</span>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <span class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR SMART MATH COMPANION
+                </span>
+
+                <h1>
+                    Calculate with
+                    <span>Confidence.</span>
+                </h1>
+
+                <p>
+                    Experience a smarter way to calculate.
+                    Simple, elegant and powerful.
+                </p>
+
+                <div class="hero-tags">
+                    <span>✦ Precision</span>
+                    <span>✦ Simplicity</span>
+                    <span>✦ Speed</span>
+                </div>
+            </div>
+
+            <!-- Decorative Calculator Illustration -->
+            <div class="hero-art">
+                <div class="floating-calculator">
+
+                    <div class="mini-screen">
+                        <span>YOUR RESULT</span>
+                        <strong>2,048</strong>
+                    </div>
+
+                    <div class="mini-grid">
+                        <span>AC</span>
+                        <span>±</span>
+                        <span>%</span>
+                        <span>÷</span>
+
+                        <span>7</span>
+                        <span>8</span>
+                        <span>9</span>
+                        <span>×</span>
+
+                        <span>4</span>
+                        <span>5</span>
+                        <span>6</span>
+                        <span>−</span>
+
+                        <span>1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>+</span>
+
+                        <span class="zero">0</span>
+                        <span>.</span>
+                        <span class="equal">=</span>
+                    </div>
+
+                </div>
+
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+            </div>
+
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">THE CALCULATOR</span>
+                    <h2>Let's do the math.</h2>
+                </div>
+
+                <span class="live-badge">
+                    <span></span> READY
+                </span>
+            </div>
+
+            <div class="calculator-card">
+
+                <div class="calculator-top">
+                    <span class="calculator-title">NOVA CALCULATOR</span>
+                    <span class="calculator-menu">•••</span>
+                </div>
+
+                <!-- Display -->
+                <div class="display">
+
+                    <div class="previous-operand" id="previousOperand"></div>
+
+                    <div class="current-operand" id="currentOperand">
+                        0
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="buttons-grid">
+
+                    <button class="key function-key" data-action="clear">AC</button>
+                    <button class="key function-key" data-action="delete">DEL</button>
+                    <button class="key function-key" data-action="percent">%</button>
+                    <button class="key operator-key" data-operator="÷">÷</button>
+
+                    <button class="key" data-number="7">7</button>
+                    <button class="key" data-number="8">8</button>
+                    <button class="key" data-number="9">9</button>
+                    <button class="key operator-key" data-operator="×">×</button>
+
+                    <button class="key" data-number="4">4</button>
+                    <button class="key" data-number="5">5</button>
+                    <button class="key" data-number="6">6</button>
+                    <button class="key operator-key" data-operator="−">−</button>
+
+                    <button class="key" data-number="1">1</button>
+                    <button class="key" data-number="2">2</button>
+                    <button class="key" data-number="3">3</button>
+                    <button class="key operator-key" data-operator="+">+</button>
+
+                    <button class="key" data-action="sign">±</button>
+                    <button class="key zero-key" data-number="0">0</button>
+                    <button class="key" data-action="decimal">.</button>
+                    <button class="key equal-key" data-action="calculate">=</button>
+
+                </div>
+
+                <div class="calculator-footer">
+                    <span>✦ Designed for simplicity</span>
+                    <span>NOVA © 2026</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- History -->
+        <section class="history-section">
+
+            <div class="history-heading">
+                <div>
+                    <span class="section-label">YOUR ACTIVITY</span>
+                    <h2>Recent calculations</h2>
+                </div>
+
+                <button id="clearHistory" class="clear-history">
+                    Clear history
+                </button>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <p class="empty-history">
+                    Your calculations will appear here.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <span>♥</span> for better calculations.</p>
+            <p>NOVA PREMIUM CALCULATOR</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
