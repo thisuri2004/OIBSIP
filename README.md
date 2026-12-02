@@ -77,9 +77,9 @@ A modern and interactive calculator application featuring a premium interface an
 - Keyboard support.
 - Responsive interface.
 
-**Project:** [View NOVA Calculator](./WebDev-L1-WanderlyTravel/WebDev-L2-Calculator/)
+**Project:** [View NOVA Calculator](./WebDev-L2-Calculator/)
 
-**Demo Video:** [Watch Demo](./WebDev-L1-WanderlyTravel/WebDev-L2-Calculator/demo/NOVA-Calculator-Demo.mp4)
+**Demo Video:** [Watch Demo](./WebDev-L2-Calculator/demo/NOVA-Calculator-Demo.mp4)
 
 ---
 
@@ -98,10 +98,9 @@ A modern and visually engaging tribute website dedicated to **Alan Mathison Turi
 - Scroll reveal animations.
 - Responsive design.
 
-**Project:** [View THE TURING LEGACY](./WebDev-L1-WanderlyTravel/WebDev-L2-TributePage/)
+**Project:** [View THE TURING LEGACY](./WebDev-L2-TributePage/)
 
-**Demo Video:** [Watch Demo](./WebDev-L1-WanderlyTravel/WebDev-L2-TributePage/demo/Turing-demo.mp4)
-
+**Demo Video:** [Watch Demo](./WebDev-L2-TributePage/demo/Turing-demo.mp4)
 ---
 
 ### Task 3 – To-Do Web Application
