@@ -63,7 +63,7 @@ A temperature conversion web application that converts values between Celsius, F
 
 **Project:** [View Temperature Converter](./WebDev-L1-TemperatureConverter/)
 
-**Demo Video:** Coming Soon
+**Demo Video:** [Watch Demo Video](WebDev-L1-TemperatureConverter/demo/Temperature-Converter-Demo.mp4)
 
 ---
 
