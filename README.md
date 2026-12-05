@@ -4,18 +4,28 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Internship-OASIS%20INFOBYTE-purple?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Track-Web%20Development%20%26%20Designing-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Levels-1%20%26%202-success?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Level%201-Completed-success?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Level%202-Completed-success?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Level%203-In%20Progress-orange?style=for-the-badge" />
 </p>
 
 ## About This Internship
 
-This repository contains the projects completed as part of my **OASIS INFOBYTE Internship Program** under the **Web Development & Designing** track.
+This repository contains the projects developed as part of my **OASIS INFOBYTE Internship Program** under the **Web Development & Designing** track.
 
-Throughout this internship, I am developing practical web development skills by creating responsive, interactive, and user-friendly web applications using HTML, CSS, and JavaScript.
+Throughout this internship, I have been developing practical skills in frontend and full-stack web development by building responsive, interactive, and user-friendly applications.
+
+## Internship Progress
+
+| Level | Tasks | Status |
+|---|---:|---|
+| Level 1 | 3 Tasks | Completed |
+| Level 2 | 4 Tasks | Completed |
+| Level 3 | 1 Task | In Progress |
 
 ---
 
-# Internship Tasks – Level 1
+# Level 1 – Web Development Tasks
 
 ### Task 1 – Landing Page | Wanderly
 
@@ -23,9 +33,9 @@ A modern and responsive travel landing page designed to inspire users to explore
 
 **Technologies:** HTML5, CSS3, JavaScript
 
-**Project:** [View Wanderly Project](./WebDev-L1-WanderlyTravel/)
+**Project:** [View Wanderly](./WebDev-L1-WanderlyTravel/)
 
-**Demo Video:** [Watch Demo](./WebDev-L1-WanderlyTravel/demo/wanderly-demo.mp4)
+**Demo:** [Watch Demo](./WebDev-L1-WanderlyTravel/demo/wanderly-demo.mp4)
 
 ---
 
@@ -37,34 +47,34 @@ A personal portfolio website showcasing my introduction, technical skills, proje
 
 **Project:** [View Personal Portfolio](./WebDev-L1-PersonalPortfolio/)
 
-**Demo Video:** [Watch Demo](./WebDev-L1-PersonalPortfolio/demo/Personalportfolio-demo.mp4)
+**Demo:** [Watch Demo](./WebDev-L1-PersonalPortfolio/demo/Personalportfolio-demo.mp4)
 
 ---
 
 ### Task 3 – Temperature Converter Website
 
-A temperature conversion web application that converts values between Celsius, Fahrenheit, and Kelvin with input validation.
+A temperature conversion application that converts values between Celsius, Fahrenheit, and Kelvin.
 
 **Technologies:** HTML5, CSS3, Vanilla JavaScript
 
 **Features:**
 - Convert between Celsius, Fahrenheit, and Kelvin.
-- Display all converted values simultaneously.
+- Display converted values simultaneously.
 - Validate numeric input.
 - Prevent temperatures below absolute zero.
-- Responsive and user-friendly interface.
+- Responsive user interface.
 
 **Project:** [View Temperature Converter](./WebDev-L1-TemperatureConverter/)
 
-**Demo Video:** [Watch Demo](./WebDev-L1-TemperatureConverter/demo/Temperature-Converter-Demo.mp4)
+**Demo:** [Watch Demo](./WebDev-L1-TemperatureConverter/demo/Temperature-Converter-Demo.mp4)
 
 ---
 
-# Internship Tasks – Level 2
+# Level 2 – Advanced Web Development Tasks
 
 ### Task 1 – Calculator | NOVA
 
-A modern and interactive calculator application featuring a premium interface and essential calculation functionalities.
+A modern calculator application featuring a premium interface and essential calculation functionalities.
 
 **Technologies:** HTML5, CSS3, JavaScript
 
@@ -79,37 +89,92 @@ A modern and interactive calculator application featuring a premium interface an
 
 **Project:** [View NOVA Calculator](./WebDev-L2-Calculator/)
 
-**Demo Video:** [Watch Demo](./WebDev-L2-Calculator/demo/NOVA-Calculator-Demo.mp4)
+**Demo:** [Watch Demo](./WebDev-L2-Calculator/demo/NOVA-Calculator-Demo.mp4)
 
 ---
 
 ### Task 2 – Tribute Page | THE TURING LEGACY
 
-A modern and visually engaging tribute website dedicated to **Alan Mathison Turing**, celebrating his remarkable contributions to mathematics, computer science, and artificial intelligence.
+A visually engaging tribute website dedicated to Alan Mathison Turing, celebrating his contributions to mathematics, computer science, and artificial intelligence.
 
 **Technologies:** HTML5, CSS3, JavaScript
 
 **Features:**
 - Cinematic hero section.
-- Alan Turing's biography.
+- Biography and achievements.
 - Interactive timeline.
-- Legacy and achievements section.
-- Inspirational quotation section.
+- Legacy section.
+- Inspirational quotations.
 - Scroll reveal animations.
 - Responsive design.
 
 **Project:** [View THE TURING LEGACY](./WebDev-L2-TributePage/)
 
-**Demo Video:** [Watch Demo](./WebDev-L2-TributePage/demo/Turing-demo.mp4)
+**Demo:** [Watch Demo](./WebDev-L2-TributePage/demo/Turing-demo.mp4)
+
 ---
 
-### Task 3 – To-Do Web Application
+### Task 3 – To-Do Web Application | TASKLY
 
-**Status:** Upcoming
+A task management application designed to help users organize and manage their daily activities.
 
-### Task 4 – Login Authentication System
+**Technologies:** HTML5, CSS3, JavaScript
 
-**Status:** Upcoming
+**Project:** [View TASKLY](./WebDev-L2-ToDoApp/)
+
+---
+
+### Task 4 – Login Authentication | LUMORA
+
+A modern, responsive login authentication interface featuring registration, login, password reset, and profile management.
+
+**Technologies:** HTML5, CSS3, JavaScript, Local Storage, Session Storage
+
+**Features:**
+- User registration and login.
+- Form validation.
+- Show and hide password.
+- Local password reset flow.
+- User dashboard.
+- Profile editing.
+- Logout functionality.
+- Responsive mobile and desktop layouts.
+
+**Project:** [View LUMORA](./WebDev-L2-LoginAuthentication/)
+
+**Demo:** [Watch LUMORA Demo](./WebDev-L2-LoginAuthentication/demo/LUMORA-Demo.mp4)
+
+---
+
+# Level 3 – Full-Stack Web Development
+
+### Task 1 – Pizza Delivery & Inventory Management | CRAVORA
+
+<kbd>IN PROGRESS</kbd>
+
+A full-stack pizza delivery and inventory management application designed to provide an interactive online ordering experience with administrative inventory management.
+
+**Technologies:**
+- React.js
+- Node.js
+- Express.js
+- MongoDB
+- JavaScript
+- Razorpay Test Integration
+
+**Planned Features:**
+- User registration and authentication.
+- Email verification and password reset.
+- Interactive pizza menu.
+- Custom pizza builder.
+- Shopping cart and order management.
+- Online payment integration.
+- Live order status tracking.
+- Admin dashboard.
+- Inventory management.
+- Low-stock notifications.
+
+**Project Status:** Currently under development.
 
 ---
 
@@ -118,8 +183,13 @@ A modern and visually engaging tribute website dedicated to **Alan Mathison Turi
 - HTML5
 - CSS3
 - JavaScript
+- React.js
+- Node.js
+- Express.js
+- MongoDB
 - Visual Studio Code
 - Git & GitHub
+- Postman
 
 ## About Me
 
@@ -134,7 +204,7 @@ IT Undergraduate | Aspiring Web Developer
 ---
 
 <p align="center">
-  <b>Thank you OASIS INFOBYTE for this learning opportunity!</b>
+  <b>Thank you OASIS INFOBYTE for this valuable learning opportunity!</b>
 </p>
 
 <p align="center">
