@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LUMORA secure user dashboard.">
+    <title>LUMORA | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">✦</span>
+                LUMORA
+            </a>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active">▦ <span>Overview</span></a>
+                <a href="#profile" class="nav-link">♙ <span>My Profile</span></a>
+                <a href="#security" class="nav-link">♧ <span>Security</span></a>
+                <a href="#activity" class="nav-link">◷ <span>Activity</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">U</div>
+                    <div>
+                        <strong id="sidebarName">User Account</strong>
+                        <small>Member</small>
+                    </div>
+                </div>
+
+                <a href="index.html" class="logout-link" id="logoutBtn">
+                    ↪ <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main" id="overview">
+
+            <header class="dashboard-topbar">
+                <div>
+                    <p class="topbar-label">MY WORKSPACE</p>
+                    <h2>Dashboard</h2>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="online-dot"></span>
+                    <span>Account Active</span>
+                    <div class="topbar-avatar">U</div>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div class="welcome-content">
+                    <span class="welcome-tag">✦ YOUR PERSONAL SPACE</span>
+                    <h1>Welcome back, <span id="welcomeName">User</span>!</h1>
+                    <p>Your secure space is ready. Manage your account and explore your workspace.</p>
+                    <a href="#profile" class="welcome-button">Explore Profile <span>→</span></a>
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="decoration-circle circle-one"></div>
+                    <div class="decoration-circle circle-two"></div>
+                    <div class="decoration-shield">✦</div>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Account Overview</h2>
+                        <p>Here's a quick look at your account.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon purple-icon">♙</div>
+                        <p>Account Status</p>
+                        <h3>Active</h3>
+                        <span class="stat-note">Your account is ready</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue-icon">♧</div>
+                        <p>Security</p>
+                        <h3>Protected</h3>
+                        <span class="stat-note">Secure account access</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon pink-icon">◷</div>
+                        <p>Membership</p>
+                        <h3>Standard</h3>
+                        <span class="stat-note">LUMORA member</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-content-grid">
+
+                <article class="dashboard-card profile-card" id="profile">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Personal Profile</h2>
+                            <p>Your account information</p>
+                        </div>
+                        <span class="card-symbol">♙</span>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="profile-avatar" id="profileAvatar">U</div>
+                        <div>
+                            <h3 id="profileName">User Account</h3>
+                            <p id="profileEmail">user@example.com</p>
+                        </div>
+                    </div>
+
+                    <button type="button" class="edit-profile-btn" id="editProfileBtn">
+    ✎ Edit Profile
+</button>
+
+<div class="edit-profile-form" id="editProfileForm" hidden>
+    <h3>Edit Your Details</h3>
+
+    <div class="edit-field">
+        <label for="editName">Full Name</label>
+        <input type="text" id="editName" placeholder="Enter your name">
+    </div>
+
+    <div class="edit-field">
+        <label for="editEmail">Email Address</label>
+        <input type="email" id="editEmail" placeholder="Enter your email">
+    </div>
+
+    <p class="edit-message" id="editProfileMessage"></p>
+
+    <div class="edit-actions">
+        <button type="button" id="saveProfileBtn">Save Changes</button>
+        <button type="button" id="cancelEditBtn">Cancel</button>
+    </div>
+</div>
+                </article>
+
+                <article class="dashboard-card security-card" id="security">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Security Center</h2>
+                            <p>Your account protection</p>
+                        </div>
+                        <span class="card-symbol">♧</span>
+                    </div>
+
+                    <div class="security-illustration">✦</div>
+                    <h3>Your account is protected</h3>
+                    <p>Keep your login credentials private and use a strong password to maintain account security.</p>
+
+                    <div class="security-status">
+                        <span class="online-dot"></span>
+                        Security status: Active
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="dashboard-card activity-card" id="activity">
+                <div class="card-heading">
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>Your account activity overview</p>
+                    </div>
+                    <span class="activity-badge">Latest</span>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">↪</div>
+                    <div>
+                        <strong>Dashboard Access</strong>
+                        <p>You opened your LUMORA dashboard.</p>
+                    </div>
+                    <span>Just now</span>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">♙</div>
+                    <div>
+                        <strong>Account Workspace</strong>
+                        <p>Your personal workspace is available.</p>
+                    </div>
+                    <span>Available</span>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 LUMORA. Crafted for a more secure experience.</p>
+                <span>SECURELY YOURS ✦</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your secure LUMORA account.">
+    <title>LUMORA | Create Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="auth-layout">
+
+    <section class="visual-panel">
+        <div class="visual-content">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">L</span>
+                <span>LUMORA</span>
+            </a>
+
+            <div class="visual-message">
+                <span class="eyebrow">BEGIN YOUR JOURNEY</span>
+                <h1>Your future<br>starts <span>here.</span></h1>
+                <p>Create your account and experience a smarter, safer and more seamless digital journey.</p>
+            </div>
+
+            <div class="visual-art">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="glow-circle"></div>
+
+                <div class="shield">
+                    <div class="shield-inner">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <path d="M50 9L82 22V47C82 68 68 84 50 92C32 84 18 68 18 47V22L50 9Z"
+                                stroke="url(#purple)" stroke-width="5"/>
+                            <path d="M35 49L45 59L66 38"
+                                stroke="#D8C9FF" stroke-width="6"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="purple" x1="18" y1="9" x2="82" y2="92">
+                                    <stop stop-color="#C4A5FF"/>
+                                    <stop offset="1" stop-color="#7654D8"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-footer">
+                <span>© 2026 LUMORA</span>
+                <span>PRIVACY FIRST. ALWAYS.</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="form-panel">
+        <div class="form-container">
+
+            <div class="mobile-brand">
+                <span class="brand-icon">L</span>
+                <span>LUMORA</span>
+            </div>
+
+            <div class="form-heading">
+                <span class="eyebrow">CREATE YOUR ACCOUNT</span>
+                <h2>Join the<br>LUMORA experience.</h2>
+                <p>Enter your details to create your secure account.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email address</label>
+                    <input type="email" id="registerEmail"
+                        placeholder="you@example.com"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="registerPassword"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password"
+                            minlength="8" required>
+                        <button type="button" class="toggle-password"
+                            data-target="registerPassword">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password" required>
+                        <button type="button" class="toggle-password"
+                            data-target="confirmPassword">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-label">
+                        <input type="checkbox" id="terms" required>
+                        <span>I agree to the Terms & Conditions</span>
+                    </label>
+                </div>
+
+                <p class="form-message" id="registerMessage"></p>
+
+                <button type="submit" class="submit-btn">
+                    <span>Create Account</span>
+                    <span class="arrow">→</span>
+                </button>
+
+            </form>
+
+            <div class="divider">
+                <span>ALREADY A MEMBER?</span>
+            </div>
+
+            <p class="signup-text">
+                Already have an account?
+                <a href="index.html">Sign in</a>
+            </p>
+
+            <div class="security-note">
+                <span class="lock-icon">✦</span>
+                Your information is protected with secure authentication.
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

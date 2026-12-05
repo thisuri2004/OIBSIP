@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LUMORA - Premium secure authentication system.">
+    <title>LUMORA | Welcome Back</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="auth-layout">
+
+        <section class="visual-panel">
+            <div class="visual-content">
+
+                <a href="index.html" class="brand">
+                    <span class="brand-icon">L</span>
+                    <span>LUMORA</span>
+                </a>
+
+                <div class="visual-message">
+                    <span class="eyebrow">YOUR DIGITAL SPACE</span>
+                    <h1>Security meets<br><span>simplicity.</span></h1>
+                    <p>A smarter, safer way to access your digital world. Everything you need, protected in one place.</p>
+                </div>
+
+                <div class="visual-art">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="glow-circle"></div>
+
+                    <div class="shield">
+                        <div class="shield-inner">
+                            <svg viewBox="0 0 100 100" fill="none">
+                                <path d="M50 9L82 22V47C82 68 68 84 50 92C32 84 18 68 18 47V22L50 9Z"
+                                    stroke="url(#purple)" stroke-width="5"/>
+                                <path d="M35 49L45 59L66 38"
+                                    stroke="#D8C9FF" stroke-width="6"
+                                    stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="purple" x1="18" y1="9" x2="82" y2="92">
+                                        <stop stop-color="#C4A5FF"/>
+                                        <stop offset="1" stop-color="#7654D8"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visual-footer">
+                    <span>© 2026 LUMORA</span>
+                    <span>PRIVACY FIRST. ALWAYS.</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-container">
+
+                <div class="mobile-brand">
+                    <span class="brand-icon">L</span>
+                    <span>LUMORA</span>
+                </div>
+
+                <div class="form-heading">
+                    <span class="eyebrow">WELCOME BACK</span>
+                    <h2>Sign in to your<br>account.</h2>
+                    <p>Enter your details to continue your journey.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                            <a href="#" class="forgot-link" id="forgotPassword">Forgot password?</a>
+                        </div>
+
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="togglePassword">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-label">
+                            <input type="checkbox" id="remember">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+
+                    <p class="form-message" id="loginMessage"></p>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Sign In</span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                </form>
+
+                <div class="divider">
+                    <span>NEW TO LUMORA?</span>
+                </div>
+
+                <p class="signup-text">
+                    Don't have an account?
+                    <a href="register.html">Create account</a>
+                </p>
+
+                <div class="security-note">
+                    <span class="lock-icon">✦</span>
+                    Your information is protected with secure authentication.
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
