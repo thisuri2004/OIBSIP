@@ -1,13 +1,15 @@
+
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
+const sendEmail = require("../utils/sendEmail");
 
 // User Registration
 const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        // Check required fields
         if (!name || !email || !password) {
             return res.status(400).json({
                 success: false,
@@ -15,7 +17,6 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Validate email
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailRegex.test(email)) {
@@ -25,7 +26,6 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Validate password
         if (password.length < 8) {
             return res.status(400).json({
                 success: false,
@@ -33,9 +33,10 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Check existing user
+        const normalizedEmail = email.toLowerCase().trim();
+
         const existingUser = await User.findOne({
-            email: email.toLowerCase()
+            email: normalizedEmail
         });
 
         if (existingUser) {
@@ -45,39 +46,59 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        // Create user
+        const verificationToken = crypto.randomBytes(32).toString("hex");
+
         const user = await User.create({
-            name,
-            email,
-            password: hashedPassword
+            name: name.trim(),
+            email: normalizedEmail,
+            password: hashedPassword,
+            isVerified: false,
+            emailVerificationToken: crypto
+                .createHash("sha256")
+                .update(verificationToken)
+                .digest("hex"),
+            emailVerificationExpires: Date.now() + 15 * 60 * 1000
         });
 
-        // Generate JWT
-        const token = jwt.sign(
-            {
-                id: user._id,
-                role: user.role
-            },
-            process.env.JWT_SECRET,
-            {
-                expiresIn: "7d"
-            }
-        );
+        const frontendURL = process.env.FRONTEND_URL || "http://localhost:5173";
+
+        const verificationURL =
+            `${frontendURL}/verify-email/${verificationToken}`;
+
+        try {
+            await sendEmail({
+                email: user.email,
+                subject: "Verify Your CRAVORA Account",
+                message: `
+                    <div style="font-family: Arial, sans-serif; padding: 25px;">
+                        <h2>Welcome to CRAVORA!</h2>
+                        <p>Hello ${user.name},</p>
+                        <p>Please verify your email address to activate your account.</p>
+                        <a href="${verificationURL}"
+                           style="display:inline-block;padding:12px 24px;background:#e85d24;color:white;text-decoration:none;border-radius:6px;">
+                           Verify My Email
+                        </a>
+                        <p>This verification link expires in 15 minutes.</p>
+                        <p>If you did not create this account, please ignore this email.</p>
+                    </div>
+                `
+            });
+        } catch (emailError) {
+            console.error("Verification Email Error:", emailError);
+
+            await User.findByIdAndDelete(user._id);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to send verification email. Please try again."
+            });
+        }
 
         return res.status(201).json({
             success: true,
-            message: "Account created successfully!",
-            token,
-            user: {
-                id: user._id,
-                name: user.name,
-                email: user.email,
-                role: user.role,
-                isVerified: user.isVerified
-            }
+            message: "Account created! Please check your email to verify your account."
         });
 
     } catch (error) {
@@ -89,6 +110,50 @@ const registerUser = async (req, res) => {
         });
     }
 };
+
+// Verify Email
+const verifyEmail = async (req, res) => {
+    try {
+        const { token } = req.params;
+
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(token)
+            .digest("hex");
+
+        const user = await User.findOne({
+            emailVerificationToken: hashedToken,
+            emailVerificationExpires: { $gt: Date.now() }
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or expired verification link."
+            });
+        }
+
+        user.isVerified = true;
+        user.emailVerificationToken = null;
+        user.emailVerificationExpires = null;
+
+        await user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Email verified successfully! You can now sign in."
+        });
+
+    } catch (error) {
+        console.error("Email Verification Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error during email verification."
+        });
+    }
+};
+
 // User Login
 const loginUser = async (req, res) => {
     try {
@@ -102,7 +167,7 @@ const loginUser = async (req, res) => {
         }
 
         const user = await User.findOne({
-            email: email.toLowerCase()
+            email: email.toLowerCase().trim()
         });
 
         if (!user) {
@@ -112,15 +177,19 @@ const loginUser = async (req, res) => {
             });
         }
 
-        const isMatch = await bcrypt.compare(
-            password,
-            user.password
-        );
+        const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
             return res.status(401).json({
                 success: false,
                 message: "Invalid email or password."
+            });
+        }
+
+        if (!user.isVerified) {
+            return res.status(403).json({
+                success: false,
+                message: "Please verify your email before signing in."
             });
         }
 
@@ -156,10 +225,8 @@ const loginUser = async (req, res) => {
         });
     }
 };
-// Forgot Password
-const crypto = require("crypto");
-const sendEmail = require("../utils/sendEmail");
 
+// Forgot Password
 const forgotPassword = async (req, res) => {
     try {
         const { email } = req.body;
@@ -172,7 +239,7 @@ const forgotPassword = async (req, res) => {
         }
 
         const user = await User.findOne({
-            email: email.toLowerCase()
+            email: email.toLowerCase().trim()
         });
 
         if (!user) {
@@ -182,7 +249,6 @@ const forgotPassword = async (req, res) => {
             });
         }
 
-        // Generate reset token
         const resetToken = crypto.randomBytes(32).toString("hex");
 
         user.resetPasswordToken = crypto
@@ -194,8 +260,8 @@ const forgotPassword = async (req, res) => {
 
         await user.save();
 
-        // Create reset link
-        const resetURL = `http://localhost:5173/reset-password/${resetToken}`;
+        const frontendURL = process.env.FRONTEND_URL || "http://localhost:5173";
+        const resetURL = `${frontendURL}/reset-password/${resetToken}`;
 
         try {
             await sendEmail({
@@ -203,7 +269,7 @@ const forgotPassword = async (req, res) => {
                 subject: "CRAVORA Password Reset",
                 message: `
                     <h2>Reset Your Password</h2>
-                    <p>Click the button below to reset your CRAVORA password.</p>
+                    <p>Click below to reset your CRAVORA password.</p>
                     <a href="${resetURL}">Reset Password</a>
                     <p>This link expires in 15 minutes.</p>
                 `
@@ -215,9 +281,10 @@ const forgotPassword = async (req, res) => {
             });
 
         } catch (emailError) {
+            console.error("Reset Email Error:", emailError);
+
             user.resetPasswordToken = null;
             user.resetPasswordExpires = null;
-
             await user.save();
 
             return res.status(500).json({
@@ -235,6 +302,7 @@ const forgotPassword = async (req, res) => {
         });
     }
 };
+
 // Reset Password
 const resetPassword = async (req, res) => {
     try {
@@ -248,13 +316,11 @@ const resetPassword = async (req, res) => {
             });
         }
 
-        // Hash the received reset token
         const hashedToken = crypto
             .createHash("sha256")
             .update(token)
             .digest("hex");
 
-        // Find user with valid reset token
         const user = await User.findOne({
             resetPasswordToken: hashedToken,
             resetPasswordExpires: { $gt: Date.now() }
@@ -267,10 +333,7 @@ const resetPassword = async (req, res) => {
             });
         }
 
-        // Hash new password
         user.password = await bcrypt.hash(password, 12);
-
-        // Clear reset token
         user.resetPasswordToken = null;
         user.resetPasswordExpires = null;
 
@@ -293,6 +356,7 @@ const resetPassword = async (req, res) => {
 
 module.exports = {
     registerUser,
+    verifyEmail,
     loginUser,
     forgotPassword,
     resetPassword

@@ -20,6 +20,8 @@ import ForgotPassword from "./pages/ForgotPassword";
 import Checkout from "./pages/Checkout";
 import Payment from "./pages/Payment";
 import MyOrders from "./pages/MyOrders";
+import VerifyEmail from "./pages/VerifyEmail";
+import AdminDashboard from "./pages/AdminDashboard";
 
 const pizzas = [
   {
@@ -384,6 +386,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/verify-email/:token" element={<VerifyEmail />} />
       <Route
         path="/reset-password/:token"
         element={<ResetPassword />}
@@ -392,6 +395,7 @@ function App() {
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/payment" element={<Payment />} />
       <Route path="/my-orders" element={<MyOrders />} />
+      <Route path="/admin" element={<AdminDashboard />} />
     </Routes>
   );
 }

@@ -1,6 +1,9 @@
+
 const express = require("express");
+
 const {
     registerUser,
+    verifyEmail,
     loginUser,
     forgotPassword,
     resetPassword
@@ -8,10 +11,19 @@ const {
 
 const router = express.Router();
 
-// User Registration Route
+// User Registration
 router.post("/register", registerUser);
+
+// Email Verification
+router.get("/verify-email/:token", verifyEmail);
+
+// User Login
 router.post("/login", loginUser);
+
+// Forgot Password
 router.post("/forgot-password", forgotPassword);
+
+// Reset Password
 router.post("/reset-password/:token", resetPassword);
 
 // Test Authentication Route
